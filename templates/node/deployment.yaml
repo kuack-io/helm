@@ -63,6 +63,10 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.podIP
+        {{- if .Values.registry.enabled }}
+        - name: REGISTRY_URL
+          value: "http://{{ include "kuack-registry.fullname" . }}:{{ .Values.registry.service.port }}"
+        {{- end }}
         - name: AGENT_TOKEN
           valueFrom:
             secretKeyRef:
