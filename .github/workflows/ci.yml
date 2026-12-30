@@ -22,7 +22,7 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Set up Python
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest # runs in all pipelines, on main to update the cache used in PRs
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Set up Helm
@@ -67,7 +67,7 @@ jobs:
     if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Set up Helm
@@ -90,7 +90,7 @@ jobs:
     if: github.event_name == 'pull_request' # only run on PRs
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Set up Helm
@@ -116,7 +116,7 @@ jobs:
     if: github.event_name == 'pull_request' # only run on PRs
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Run Trivy
