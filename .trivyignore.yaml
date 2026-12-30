@@ -30,3 +30,7 @@ misconfigurations:
   - id: AVD-KSV-01010
     paths:
       - "templates/node/configmap.yaml"
+  # Upstream valkey-helm init script references PASSWORD env var names, not embedded secret values.
+  - id: AVD-KSV-0109
+    paths:
+      - "charts/valkey/templates/init_config.yaml"
